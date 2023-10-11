@@ -141,6 +141,9 @@ Users should be careful that the object they receive may not actually constitute
 #include <stdio.h>
 #include <string.h>
 
+#define TRAINWRECK_STRING(string) \
+    { .data = (const uint8_t *)string, .len = strlen(string), }
+
 struct TESForm {
     char padding[0x30];
     uint32_t formID;
@@ -148,25 +151,20 @@ struct TESForm {
 
 void __cdecl decoder_callback(
     const struct trainwreck_decoder_callback_args *args) {
+    const struct TESForm *form = (const struct TESForm *)args->object;
+    char buffer[0x100] = {0};
     __try {
-        char buffer[0x100] = {0};
-        const struct TESForm *form = (const struct TESForm *)args->object;
         snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
-        const struct trainwreck_string line = {
-            .data = (const uint8_t *)&buffer,
-            .len = strlen(buffer),
-        };
-        trainwreck_log_write_line(args->log_context, &line);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        // bad pointer dereference
+        strncpy(buffer, "FormID: <INVALID>", sizeof(buffer));
     }
+    const struct trainwreck_string line = TRAINWRECK_STRING(buffer);
+    trainwreck_log_write_line(args->log_context, &line);
 }
 
 void register_decoder() {
-    const struct trainwreck_string decorated_name = {
-        .data = (const uint8_t *)".?AVTESForm@@",
-        .len = strlen(".?AVTESForm@@"),
-    };
+    const struct trainwreck_string decorated_name =
+        TRAINWRECK_STRING(".?AVTESForm@@");
     trainwreck_register_decoder(&decorated_name, &decoder_callback, NULL);
 }
 ```
