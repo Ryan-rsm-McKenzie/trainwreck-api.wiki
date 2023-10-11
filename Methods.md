@@ -171,16 +171,23 @@ void register_decoder() {
 * C++
 ```cpp
 #include <trainwreck.h>
+#include <cstdint>
 #include <format>
+
+struct TESForm {
+    char padding[0x30];
+    std::uint32_t formID;
+};
 
 void register_decoder() {
     trainwreck::register_decoder(".?AVTESForm@@", [](auto args) {
+        auto log = trainwreck::Log(args->log_context);
+        auto form = reinterpret_cast<const TESForm *>(args->object);
         try {
-            auto log = trainwreck::Log(args->log_context);
-            auto form = reinterpret_cast<const TESForm *>(args->object);
-            log.write_line(std::format("{:X}", form->formID));
+            log.write_line(std::format("FormID: {:X}", form->formID));
         } catch (...) {
             // requires compiling with /EHa
+            log.write_line("FormID: <INVALID>");
         }
     });
 }
