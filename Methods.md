@@ -11,6 +11,20 @@ enum trainwreck_error trainwreck_register_section(
 ### Parameters
 * `register_where`: An option from `trainwreck_section_where`. This indicates which pre-packaged section the new section will be inserted relative to.
 * `register_how`: An option from `trainwreck_section_how`. This indicates how the new section will be inserted, either before or after the pre-packaged one.
-* `header`: This is the header of the custom section. For example, `TRAINWRECK_SECTION_SYSTEM_SPECS` uses a header of `"SYSTEM SPECS"`.
+* `header`: This is the header of the custom section. For example, `TRAINWRECK_SECTION_SYSTEM_SPECS` uses a header of `"SYSTEM SPECS"`. This parameter is expected to be valid utf-8.
 * `callback`: This method will be invoked when the custom section is ready to print. Users need not indent the section, as it is done for them.
+* `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
+
+# trainwreck_register_decoder
+
+### Summary
+```cpp
+enum trainwreck_error trainwreck_register_decoder(
+    const struct trainwreck_string *decorated_name,
+    trainwreck_register_decoder_callback_t callback, void *user_context);
+```
+
+### Parameters
+* `decorated_name`: The decorated name of the type the user wishes to decode. For example: `".?AVTESForm@@"` would register a decoder for the type `TESForm`. This parameter does _not_ need to be valid utf-8, it only needs to match the type name embedded in the image file.
+* `callback`: This method will be invoked when an instance of the given type is encountered. Users do not need to adjust the given object to account for offsets within the class hierarchy, as it will be done automatically for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
