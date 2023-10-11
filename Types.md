@@ -72,3 +72,33 @@ enum trainwreck_error {
 
 ### Remarks
 `trainwreck_error` is a container for all errors which the user can expect to be returned from the api. `TRAINWRECK_ERROR_OK` indicates the method itself was successful, otherwise one of the error codes will be returned, grouped by the method(s) which yield them, and generally self explanatory as to what they mean.
+
+# trainwreck_section_where
+
+### Summary
+```cpp
+enum trainwreck_section_where {
+  TRAINWRECK_SECTION_SYSTEM_SPECS = 0,
+  TRAINWRECK_SECTION_CALL_STACK,
+  TRAINWRECK_SECTION_REGISTERS,
+  TRAINWRECK_SECTION_STACK,
+  TRAINWRECK_SECTION_MODULES,
+  TRAINWRECK_SECTION_XSE_PLUGINS,
+};
+```
+
+### Remarks
+Users must pass one of these options to indicate where they want to register their custom section in the log. All sections that come pre-packaged with trainwreck will be listed in this enum.
+
+# trainwreck_section_how
+
+### Summary
+```cpp
+enum trainwreck_section_how {
+  TRAINWRECK_SECTION_BEFORE = 0,
+  TRAINWRECK_SECTION_AFTER,
+};
+```
+
+### Remarks
+Users must pass one of these options to indicate where they would like to insert their custom section relative to the indicated `trainwreck_section_where`, either before or after the section itself.
