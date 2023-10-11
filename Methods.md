@@ -137,8 +137,9 @@ void __cdecl decoder_callback(
 
         const struct TESForm *form = (const struct TESForm *)args->object;
         snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
-        const struct trainwreck_string line {
-            .data = (const uint8_t *)&buffer, .len = strlen(buffer),
+        const struct trainwreck_string line = {
+            .data = (const uint8_t *)&buffer,
+            .len = strlen(buffer),
         };
         trainwreck_log_write_line(args->log_context, &line);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
@@ -147,7 +148,7 @@ void __cdecl decoder_callback(
 }
 
 void register_decoder() {
-    const struct trainwreck_string decorated_name {
+    const struct trainwreck_string decorated_name = {
         .data = (const uint8_t *)".?AVTESForm@@",
         .len = strlen(".?AVTESForm@@"),
     };
