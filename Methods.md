@@ -12,7 +12,7 @@ enum trainwreck_error __cdecl trainwreck_log_indent(void *context);
 This method is _not_ safe to call concurrently from multiple threads.
 
 ### Remarks
-Adds one indentation level to the log. Be sure to pair this with a call to `trainwreck_log_dedent` to restore the indentation state.
+Adds one indentation level to the log. Be sure to pair this with a call to [`trainwreck_log_dedent`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Methods#trainwreck_log_dedent) to restore the indentation state.
 
 # `trainwreck_log_dedent`
 
@@ -59,9 +59,9 @@ enum trainwreck_error __cdecl trainwreck_register_section(
 ```
 
 ### Parameters
-* `register_where`: An option from `trainwreck_section_where`. This indicates which pre-packaged section the new section will be inserted relative to.
-* `register_how`: An option from `trainwreck_section_how`. This indicates how the new section will be inserted, either before or after the pre-packaged one.
-* `header`: This is the header of the custom section. For example, `TRAINWRECK_SECTION_SYSTEM_SPECS` uses a header of `"SYSTEM SPECS"`. This parameter is expected to be valid utf-8.
+* `register_where`: An option from [`trainwreck_section_where`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Types#trainwreck_section_where). This indicates which pre-packaged section the new section will be inserted relative to.
+* `register_how`: An option from [`trainwreck_section_how`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Types#trainwreck_section_how). This indicates how the new section will be inserted, either before or after the pre-packaged one.
+* `header`: This is the header of the custom section. For example, [`TRAINWRECK_SECTION_SYSTEM_SPECS`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Types#trainwreck_section_where) uses a header of `"SYSTEM SPECS"`. This parameter is expected to be valid utf-8.
 * `callback`: This method will be invoked when the custom section is ready to print. Users need not indent the section, as it is done for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
 
