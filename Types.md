@@ -14,7 +14,7 @@ struct trainwreck_string {
 
 # trainwreck_decoder_callback_args 
 
-### Definitions
+### Summary
 * Version 1
 ```cpp
 struct trainwreck_decoder_callback_args {
@@ -33,7 +33,7 @@ struct trainwreck_decoder_callback_args {
 
 # trainwreck_section_callback_args
 
-### Definitions
+### Summary
 * Version 1
 ```cpp
 struct trainwreck_section_callback_args {
@@ -49,3 +49,26 @@ struct trainwreck_section_callback_args {
 * `user_context`: This is the context pointer provided when calling the `trainwreck_register_section` function.
 * `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
 * `exception`: This is the exception which triggered the crash log to run.
+
+# trainwreck_error
+
+### Summary
+```cpp
+enum trainwreck_error {
+  TRAINWRECK_ERROR_OK = 0,
+
+  TRAINWRECK_ERROR_REGISTER_SECTION_WHERE_INVALID,
+  TRAINWRECK_ERROR_REGISTER_SECTION_HOW_INVALID,
+  TRAINWRECK_ERROR_REGISTER_SECTION_HEADER_INVALID,
+  TRAINWRECK_ERROR_REGISTER_SECTION_CALLBACK_INVALID,
+
+  TRAINWRECK_ERROR_LOG_CONTEXT_INVALID,
+  TRAINWRECK_ERROR_LOG_LINE_INVALID,
+
+  TRAINWRECK_ERROR_REGISTER_DECODER_DECORATED_NAME_INVALID,
+  TRAINWRECK_ERROR_REGISTER_DECODER_CALLBACK_INVALID,
+};
+```
+
+### Remarks
+`trainwreck_error` is a container for all errors which the user can expect to be returned from the api. `TRAINWRECK_ERROR_OK` indicates the method itself was successful, otherwise one of the error codes will be returned, grouped by the method(s) which yield them, and generally self explanatory as to what they mean.
