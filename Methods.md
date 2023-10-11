@@ -138,7 +138,7 @@ struct TESForm {
 void __cdecl decoder_callback(
     const struct trainwreck_decoder_callback_args *args) {
     __try {
-        char buffer[0x1000] = {0};
+        char buffer[0x100] = {0};
         const struct TESForm *form = (const struct TESForm *)args->object;
         snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
         const struct trainwreck_string line = {
