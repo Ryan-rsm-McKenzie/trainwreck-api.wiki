@@ -48,7 +48,7 @@ struct trainwreck_section_callback_args {
 * `version`: This fields indicates the api version of the struct itself and therefore which fields are valid for usage. See above for which fields are available in which version.
 * `user_context`: This is the context pointer provided when calling the `trainwreck_register_section` function.
 * `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
-* `exception`: This is the exception which triggered the crash log to run.
+* `exception`: This is the exception which triggered the crash logger to run.
 
 # `trainwreck_error`
 
