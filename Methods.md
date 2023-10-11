@@ -2,7 +2,7 @@
 
 ### Summary
 ```cpp
-enum trainwreck_error trainwreck_log_indent(void *context);
+enum trainwreck_error __cdecl trainwreck_log_indent(void *context);
 ```
 
 ### Parameters
@@ -18,7 +18,7 @@ Adds one indentation level to the log. Be sure to pair this with a call to `trai
 
 ### Summary
 ```cpp
-enum trainwreck_error trainwreck_log_dedent(void *context);
+enum trainwreck_error __cdecl trainwreck_log_dedent(void *context);
 ```
 
 ### Parameters
@@ -34,7 +34,7 @@ Removes one indentation level from the log.
 
 ### Summary
 ```cpp
-enum trainwreck_error trainwreck_log_write_line(
+enum trainwreck_error __cdecl trainwreck_log_write_line(
     void *context, const struct trainwreck_string *line);
 ```
 
@@ -52,7 +52,7 @@ Writes a complete line to the log.
 
 ### Summary
 ```cpp
-enum trainwreck_error trainwreck_register_section(
+enum trainwreck_error __cdecl trainwreck_register_section(
     uint32_t register_where, uint32_t register_how,
     const struct trainwreck_string *header,
     trainwreck_register_section_callback_t callback, void *user_context);
@@ -122,7 +122,7 @@ void register_section() {
 
 ### Summary
 ```cpp
-enum trainwreck_error trainwreck_register_decoder(
+enum trainwreck_error __cdecl trainwreck_register_decoder(
     const struct trainwreck_string *decorated_name,
     trainwreck_register_decoder_callback_t callback, void *user_context);
 ```
