@@ -101,4 +101,4 @@ enum trainwreck_section_how {
 ```
 
 ### Remarks
-Users must pass one of these options to indicate where they would like to insert their custom section relative to the indicated `trainwreck_section_where`, either before or after the section itself.
+Users must pass one of these options to indicate where they would like to insert their custom section relative to the indicated [`trainwreck_section_where`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Types#trainwreck_section_where), either before or after the section itself.
