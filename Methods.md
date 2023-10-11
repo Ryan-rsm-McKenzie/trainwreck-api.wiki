@@ -1,4 +1,4 @@
-# trainwreck_log_indent
+# `trainwreck_log_indent`
 
 ### Summary
 ```cpp
@@ -11,7 +11,7 @@ enum trainwreck_error trainwreck_log_indent(void *context);
 ### Remarks
 Adds one indentation level to the log. Be sure to pair this with a call to `trainwreck_log_dedent` to restore the indentation state.
 
-# trainwreck_log_dedent
+# `trainwreck_log_dedent`
 
 ### Summary
 ```cpp
@@ -24,7 +24,7 @@ enum trainwreck_error trainwreck_log_dedent(void *context);
 ### Remarks
 Removes one indentation level from the log.
 
-# trainwreck_log_write_line
+# `trainwreck_log_write_line`
 
 ### Summary
 ```cpp
@@ -39,7 +39,7 @@ enum trainwreck_error trainwreck_log_write_line(
 ### Remarks
 Writes a complete line to the log.
 
-# trainwreck_register_section
+# `trainwreck_register_section`
 
 ### Summary
 ```cpp
@@ -106,7 +106,7 @@ void register_section() {
 }
 ```
 
-# trainwreck_register_decoder
+# `trainwreck_register_decoder`
 
 ### Summary
 ```cpp
