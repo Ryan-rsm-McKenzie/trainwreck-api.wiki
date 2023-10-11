@@ -2,4 +2,6 @@ Trainwreck is a general purpose crash logger written with the primary purpose to
 
 [`trainwreck.h`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/blob/main/trainwreck.h) is provided for developers to plug into trainwreck's api, and is generally split into two parts: the raw C exports, and their C++ wrappers. If you are a C++ developer, I highly recommend the C++ wrappers, as they are much nicer to use than their C counter parts. You may notice that no `.lib` has been provided for you to link against. Consequently, this means the api must be fetched at runtime using [`GetProcAddress`](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress). If you are using the C++ api, then this is done automatically for you.
 
+In case of errors, trainwreck uses [`OutputDebugString`](https://learn.microsoft.com/en-us/windows/win32/api/debugapi/nf-debugapi-outputdebugstringw) to provide more context to developers as to what went wrong. If you are unsure why an api call is failing, then try checking the developer console for more info.
+
 If you feel the api is missing functionality you need, then feel free to open an issue. This applies to both developers who use the api, and to developers who frequently read users' crash logs.
