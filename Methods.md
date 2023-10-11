@@ -116,6 +116,9 @@ enum trainwreck_error trainwreck_register_decoder(
 * `callback`: This method will be invoked when an instance of the given type is encountered. Users do not need to adjust the given object to account for offsets within the class hierarchy, as it will be done automatically for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
 
+### Remarks
+Users should be careful that the object they receive may not actually constitute a valid object of the type they registered for. The memory may just happen to sit next to a dead instance of a pointer to the registered object's vtable, or it is possible that the object itself is corrupted (and therefore triggered the crash). As such, users should wrap any code inside SEH (`__try`/`__except`) to catch any errors from dereferencing bad pointers.
+
 ### Example
 ```cpp
 #include <trainwreck.h>
@@ -129,14 +132,18 @@ struct TESForm {
 
 void __cdecl decoder_callback(
     const struct trainwreck_decoder_callback_args *args) {
-    char buffer[0x1000] = {0};
+    __try {
+        char buffer[0x1000] = {0};
 
-    const struct TESForm *form = (const struct TESForm *)args->object;
-    snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
-    const struct trainwreck_string line {
-        .data = (const uint8_t *)&buffer, .len = strlen(buffer),
-    };
-    trainwreck_log_write_line(args->log_context, &line);
+        const struct TESForm *form = (const struct TESForm *)args->object;
+        snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
+        const struct trainwreck_string line {
+            .data = (const uint8_t *)&buffer, .len = strlen(buffer),
+        };
+        trainwreck_log_write_line(args->log_context, &line);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        // bad pointer dereference
+    }
 }
 
 void register_decoder() {
@@ -152,9 +159,13 @@ void register_decoder() {
 
 void register_decoder_cpp() {
     trainwreck::register_decoder(".?AVTESForm@@", [](auto args) {
-        auto log = trainwreck::Log(args->log_context);
-        auto form = reinterpret_cast<const TESForm *>(args->object);
-        log.write_line(std::format("{:X}", form->formID));
+        try {
+            auto log = trainwreck::Log(args->log_context);
+            auto form = reinterpret_cast<const TESForm *>(args->object);
+            log.write_line(std::format("{:X}", form->formID));
+        } catch (...) {
+            // requires compiling with /EHa
+        }
     });
 }
 #endif
