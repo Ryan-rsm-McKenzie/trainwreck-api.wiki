@@ -115,3 +115,47 @@ enum trainwreck_error trainwreck_register_decoder(
 * `decorated_name`: The decorated name of the type the user wishes to decode. For example: `".?AVTESForm@@"` would register a decoder for the type `TESForm`. This parameter does _not_ need to be valid utf-8, it only needs to match the type name embedded in the image file.
 * `callback`: This method will be invoked when an instance of the given type is encountered. Users do not need to adjust the given object to account for offsets within the class hierarchy, as it will be done automatically for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
+
+### Example
+```cpp
+#include <trainwreck.h>
+#include <stdio.h>
+#include <string.h>
+
+struct TESForm {
+    char padding[0x30];
+    uint32_t formID;
+};
+
+void __cdecl decoder_callback(
+    const struct trainwreck_decoder_callback_args *args) {
+    char buffer[0x1000] = {0};
+
+    const struct TESForm *form = (const struct TESForm *)args->object;
+    snprintf(buffer, sizeof(buffer), "FormID: %X", form->formID);
+    const struct trainwreck_string line {
+        .data = (const uint8_t *)&buffer, .len = strlen(buffer),
+    };
+    trainwreck_log_write_line(args->log_context, &line);
+}
+
+void register_decoder() {
+    const struct trainwreck_string decorated_name {
+        .data = (const uint8_t *)".?AVTESForm@@",
+        .len = strlen(".?AVTESForm@@"),
+    };
+    trainwreck_register_decoder(&decorated_name, &decoder_callback, NULL);
+}
+
+#ifdef __cplusplus
+#include <format>
+
+void register_decoder_cpp() {
+    trainwreck::register_decoder(".?AVTESForm@@", [](auto args) {
+        auto log = trainwreck::Log(args->log_context);
+        auto form = reinterpret_cast<const TESForm *>(args->object);
+        log.write_line(std::format("{:X}", form->formID));
+    });
+}
+#endif
+```
