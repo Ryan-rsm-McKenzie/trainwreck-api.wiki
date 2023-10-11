@@ -74,28 +74,24 @@ This method is safe to call concurrently from multiple threads as many times as 
 #include <trainwreck.h>
 #include <string.h>
 
+#define TRAINWRECK_STRING(string) \
+    { .data = (const uint8_t *)string, .len = strlen(string), }
+
 void __cdecl section_callback(
     const struct trainwreck_section_callback_args *args) {
-    const struct trainwreck_string question = {
-        .data = (const uint8_t *)"Why did the chicken cross the road?",
-        .len = strlen("Why did the chicken cross the road?"),
-    };
+    const struct trainwreck_string question =
+        TRAINWRECK_STRING("Why did the chicken cross the road?");
     trainwreck_log_write_line(args->log_context, &question);
 
-    const struct trainwreck_string response = {
-        .data = (const uint8_t *)"To get to the other side!",
-        .len = strlen("To get to the other side!"),
-    };
+    const struct trainwreck_string response =
+        TRAINWRECK_STRING("To get to the other side!");
     trainwreck_log_indent(args->log_context);
     trainwreck_log_write_line(args->log_context, &response);
     trainwreck_log_dedent(args->log_context);
 }
 
 void register_section() {
-    const struct trainwreck_string header = {
-        .data = (const uint8_t *)"MY SECTION",
-        .len = strlen("MY SECTION"),
-    };
+    const struct trainwreck_string header = TRAINWRECK_STRING("MY SECTION");
     trainwreck_register_section(TRAINWRECK_SECTION_SYSTEM_SPECS,
                                 TRAINWRECK_SECTION_BEFORE, &header,
                                 &section_callback, NULL);
