@@ -1,4 +1,4 @@
-# trainwreck_string 
+# `trainwreck_string`
 
 ### Summary
 ```cpp
@@ -12,7 +12,7 @@ struct trainwreck_string {
 * `data`: This is a pointer to the data of the string itself. This should almost always be encoded as utf-8, and failure to do so will yield an error, unless noted otherwise.
 * `len`: This is the length, in bytes, of the data pointed to by the `data` pointer. Note that this means users are not required to null terminate strings before passing them to the api.
 
-# trainwreck_decoder_callback_args 
+# `trainwreck_decoder_callback_args`
 
 ### Summary
 * Version 1
@@ -31,7 +31,7 @@ struct trainwreck_decoder_callback_args {
 * `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
 * `object`: This is an instance of the polymorphic object after it has been adjusted to account for displacements in the inheritance hierarchy. The user may simply `reinterpret_cast` it to whatever type they registered for.
 
-# trainwreck_section_callback_args
+# `trainwreck_section_callback_args`
 
 ### Summary
 * Version 1
@@ -50,7 +50,7 @@ struct trainwreck_section_callback_args {
 * `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
 * `exception`: This is the exception which triggered the crash log to run.
 
-# trainwreck_error
+# `trainwreck_error`
 
 ### Summary
 ```cpp
@@ -73,7 +73,7 @@ enum trainwreck_error {
 ### Remarks
 `trainwreck_error` is a container for all errors which the user can expect to be returned from the api. `TRAINWRECK_ERROR_OK` indicates the method itself was successful, otherwise one of the error codes will be returned, grouped by the method(s) which yield them, and generally self explanatory as to what they mean.
 
-# trainwreck_section_where
+# `trainwreck_section_where`
 
 ### Summary
 ```cpp
@@ -90,7 +90,7 @@ enum trainwreck_section_where {
 ### Remarks
 Users must pass one of these options to indicate where they want to register their custom section in the log. All sections that come pre-packaged with trainwreck will be listed in this enum.
 
-# trainwreck_section_how
+# `trainwreck_section_how`
 
 ### Summary
 ```cpp
