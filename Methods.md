@@ -8,6 +8,9 @@ enum trainwreck_error trainwreck_log_indent(void *context);
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
 
+### Thread Safety
+This method is _not_ safe to call concurrently from multiple threads.
+
 ### Remarks
 Adds one indentation level to the log. Be sure to pair this with a call to `trainwreck_log_dedent` to restore the indentation state.
 
@@ -20,6 +23,9 @@ enum trainwreck_error trainwreck_log_dedent(void *context);
 
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
+
+### Thread Safety
+This method is _not_ safe to call concurrently from multiple threads.
 
 ### Remarks
 Removes one indentation level from the log.
@@ -35,6 +41,9 @@ enum trainwreck_error trainwreck_log_write_line(
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
 * `line`: The line the user wishes to write to the log. This should be a complete line, as a newline will be written after the provided input. This parameter is expected to be valid utf-8.
+
+### Thread Safety
+This method is _not_ safe to call concurrently from multiple threads.
 
 ### Remarks
 Writes a complete line to the log.
@@ -55,6 +64,9 @@ enum trainwreck_error trainwreck_register_section(
 * `header`: This is the header of the custom section. For example, `TRAINWRECK_SECTION_SYSTEM_SPECS` uses a header of `"SYSTEM SPECS"`. This parameter is expected to be valid utf-8.
 * `callback`: This method will be invoked when the custom section is ready to print. Users need not indent the section, as it is done for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
+
+### Thread Safety
+This method is safe to call concurrently from multiple threads as many times as needed.
 
 ### Examples
 * C
@@ -119,6 +131,9 @@ enum trainwreck_error trainwreck_register_decoder(
 * `decorated_name`: The decorated name of the type the user wishes to decode. For example: `".?AVTESForm@@"` would register a decoder for the type `TESForm`. This parameter does _not_ need to be valid utf-8, it only needs to match the type name embedded in the image file.
 * `callback`: This method will be invoked when an instance of the given type is encountered. Users do not need to adjust the given object to account for offsets within the class hierarchy, as it will be done automatically for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
+
+### Thread Safety
+This method is safe to call concurrently from multiple threads as many times as needed.
 
 ### Remarks
 Users should be careful that the object they receive may not actually constitute a valid object of the type they registered for. The memory may just happen to sit next to a dead instance of a pointer to the registered object's vtable, or it is possible that the object itself is corrupted (and therefore triggered the crash). As such, users should wrap any code inside SEH (`__try`/`__except`) to catch any errors from dereferencing bad pointers.
