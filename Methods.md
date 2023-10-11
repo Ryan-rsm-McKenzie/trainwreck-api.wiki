@@ -56,7 +56,8 @@ enum trainwreck_error trainwreck_register_section(
 * `callback`: This method will be invoked when the custom section is ready to print. Users need not indent the section, as it is done for them.
 * `user_context`: Any context the user would like to be supplied to the callback, or `NULL` if they do not need it.
 
-### Example
+### Examples
+* C
 ```cpp
 #include <trainwreck.h>
 #include <string.h>
@@ -87,9 +88,12 @@ void register_section() {
                                 TRAINWRECK_SECTION_BEFORE, &header,
                                 &section_callback, NULL);
 }
+```
+* C++
+```cpp
+#include <trainwreck.h>
 
-#ifdef __cplusplus
-void register_section_cpp() {
+void register_section() {
     trainwreck::register_section(
         TRAINWRECK_SECTION_SYSTEM_SPECS, TRAINWRECK_SECTION_BEFORE,
         "MY SECTION", [](auto args) {
@@ -100,7 +104,6 @@ void register_section_cpp() {
             });
         });
 }
-#endif
 ```
 
 # trainwreck_register_decoder
@@ -120,7 +123,8 @@ enum trainwreck_error trainwreck_register_decoder(
 ### Remarks
 Users should be careful that the object they receive may not actually constitute a valid object of the type they registered for. The memory may just happen to sit next to a dead instance of a pointer to the registered object's vtable, or it is possible that the object itself is corrupted (and therefore triggered the crash). As such, users should wrap any code inside SEH (`__try`/`__except`) to catch any errors from dereferencing bad pointers.
 
-### Example
+### Examples
+* C
 ```cpp
 #include <trainwreck.h>
 #include <stdio.h>
@@ -155,11 +159,13 @@ void register_decoder() {
     };
     trainwreck_register_decoder(&decorated_name, &decoder_callback, NULL);
 }
-
-#ifdef __cplusplus
+```
+* C++
+```cpp
+#include <trainwreck.h>
 #include <format>
 
-void register_decoder_cpp() {
+void register_decoder() {
     trainwreck::register_decoder(".?AVTESForm@@", [](auto args) {
         try {
             auto log = trainwreck::Log(args->log_context);
@@ -170,5 +176,4 @@ void register_decoder_cpp() {
         }
     });
 }
-#endif
 ```
