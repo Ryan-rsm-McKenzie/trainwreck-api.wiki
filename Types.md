@@ -27,8 +27,8 @@ struct trainwreck_decoder_callback_args {
 
 ### Fields
 * `version`: This fields indicates the api version of the struct itself and therefore which fields are valid for usage. See above for which fields are available in which version.
-* `user_context`: This is the context pointer provided when calling the `trainwreck_register_decoder` function.
-* `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
+* `user_context`: This is the context pointer provided when calling the [`trainwreck_register_decoder`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Methods#trainwreck_register_decoder) method.
+* `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` methods.
 * `object`: This is an instance of the polymorphic object after it has been adjusted to account for displacements in the inheritance hierarchy. The user may simply `reinterpret_cast` it to whatever type they registered for.
 
 # `trainwreck_section_callback_args`
@@ -46,8 +46,8 @@ struct trainwreck_section_callback_args {
 
 ### Fields
 * `version`: This fields indicates the api version of the struct itself and therefore which fields are valid for usage. See above for which fields are available in which version.
-* `user_context`: This is the context pointer provided when calling the `trainwreck_register_section` function.
-* `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` functions.
+* `user_context`: This is the context pointer provided when calling the [`trainwreck_register_section`](https://github.com/Ryan-rsm-McKenzie/trainwreck-api/wiki/Methods#trainwreck_register_section) method.
+* `log_context`: This is the log context pointer required for making calls to the family of `trainwreck_log_*` methods.
 * `exception`: This is the exception which triggered the crash logger to run.
 
 # `trainwreck_error`
