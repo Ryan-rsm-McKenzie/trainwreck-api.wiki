@@ -53,7 +53,7 @@ struct trainwreck_section_callback_args {
 # `trainwreck_error`
 
 ### Summary
-```cpp
+```c
 enum trainwreck_error {
   TRAINWRECK_ERROR_OK = 0,
 
@@ -76,7 +76,7 @@ enum trainwreck_error {
 # `trainwreck_section_where`
 
 ### Summary
-```cpp
+```c
 enum trainwreck_section_where {
   TRAINWRECK_SECTION_SYSTEM_SPECS = 0,
   TRAINWRECK_SECTION_CALL_STACK,
@@ -93,7 +93,7 @@ Users must pass one of these options to indicate where they want to register the
 # `trainwreck_section_how`
 
 ### Summary
-```cpp
+```c
 enum trainwreck_section_how {
   TRAINWRECK_SECTION_BEFORE = 0,
   TRAINWRECK_SECTION_AFTER,
