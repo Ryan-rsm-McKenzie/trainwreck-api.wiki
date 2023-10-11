@@ -1,3 +1,35 @@
+# trainwreck_log_indent
+
+### Summary
+```cpp
+enum trainwreck_error trainwreck_log_indent(void *context);
+```
+
+### Parameters
+* `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
+
+# trainwreck_log_dedent
+
+### Summary
+```cpp
+enum trainwreck_error trainwreck_log_dedent(void *context);
+```
+
+### Parameters
+* `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
+
+# trainwreck_log_write_line
+
+### Summary
+```cpp
+enum trainwreck_error trainwreck_log_write_line(
+    void *context, const struct trainwreck_string *line);
+```
+
+### Parameters
+* `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
+* `line`: The line the user wishes to write to the log. This should be a complete line, as a newline will be written after the provided input. Additionally, this parameter is expected to be valid utf-8, and will throw an error if it is not.
+
 # trainwreck_register_section
 
 ### Summary
