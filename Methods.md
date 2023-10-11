@@ -182,7 +182,7 @@ struct TESForm {
 void register_decoder() {
     trainwreck::register_decoder(".?AVTESForm@@", [](auto args) {
         auto log = trainwreck::Log(args->log_context);
-        auto form = reinterpret_cast<const TESForm *>(args->object);
+        const auto form = reinterpret_cast<const TESForm *>(args->object);
         try {
             log.write_line(std::format("FormID: {:X}", form->formID));
         } catch (...) {
