@@ -8,6 +8,9 @@ enum trainwreck_error trainwreck_log_indent(void *context);
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
 
+### Remarks
+Adds one indentation level to the log. Be sure to pair this with a call to `trainwreck_log_dedent` to restore the indentation state.
+
 # trainwreck_log_dedent
 
 ### Summary
@@ -17,6 +20,9 @@ enum trainwreck_error trainwreck_log_dedent(void *context);
 
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
+
+### Remarks
+Removes one indentation level from the log.
 
 # trainwreck_log_write_line
 
@@ -28,7 +34,10 @@ enum trainwreck_error trainwreck_log_write_line(
 
 ### Parameters
 * `context`: The context pointer for the log itself. This is typically given as `log_context` in callback arguments.
-* `line`: The line the user wishes to write to the log. This should be a complete line, as a newline will be written after the provided input. Additionally, this parameter is expected to be valid utf-8, and will throw an error if it is not.
+* `line`: The line the user wishes to write to the log. This should be a complete line, as a newline will be written after the provided input. This parameter is expected to be valid utf-8.
+
+### Remarks
+Writes a complete line to the log.
 
 # trainwreck_register_section
 
